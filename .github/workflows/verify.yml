@@ -22,7 +22,7 @@ jobs:
         run: corepack yarn install --immutable
       - name: Run Solidity tests
         working-directory: scaffold
-        run: corepack yarn test
+        run: corepack yarn workspace @se-2/hardhat exec hardhat test
       - name: Deploy locally and check frontend types
         working-directory: scaffold
         run: |
@@ -32,4 +32,4 @@ jobs:
             sleep 2
           done
           corepack yarn deploy
-          corepack yarn workspace @se-2/nextjs check-types
+          corepack yarn workspace @se-2/nextjs exec tsc --noEmit
