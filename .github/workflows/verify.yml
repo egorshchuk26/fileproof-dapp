@@ -13,7 +13,7 @@ jobs:
           node-version: '22'
       - name: Assemble Scaffold-ETH 2 project
         run: |
-          git clone --depth 1 --branch main https://github.com/scaffold-eth/scaffold-eth-2.git scaffold
+          CI=true npx --yes create-eth@latest -s hardhat scaffold --skip-install
           unzip -q FileProof-source.zip -d overlay
           cp -a overlay/packages/. scaffold/packages/
           rm -f scaffold/packages/hardhat/{contracts/YourContract.sol,deploy/00_deploy_your_contract.ts,test/YourContract.ts}
