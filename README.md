@@ -4,7 +4,7 @@
 
 ## Установка на Windows
 
-Понадобятся Git, Node.js (от 22.13), Corepack и браузер с MetaMask. Архив содержит файлы FileProof и сценарий сборки на базе официального Scaffold-ETH 2 (Hardhat). При запуске из архива распакуйте его и выполните в PowerShell:
+Понадобятся Git с настроенными user.name и user.email, Node.js (от 22.13), Corepack и браузер с MetaMask. Архив содержит файлы FileProof и сценарий сборки на базе официального Scaffold-ETH 2 (Hardhat 2). При запуске из архива распакуйте его и выполните в PowerShell:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
