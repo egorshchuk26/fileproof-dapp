@@ -10,7 +10,7 @@
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 cd ..\fileproof-dapp
 corepack yarn install
-corepack yarn workspace @se-2/hardhat exec hardhat test
+corepack yarn workspace @se-2/hardhat exec hardhat run test/FileProof.ts --network hardhat
 ```
 
 Для репозитория, где уже находятся `package.json` и `yarn.lock` полного Scaffold-ETH 2, начинайте с установки зависимостей.
