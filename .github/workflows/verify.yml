@@ -1,0 +1,35 @@
+name: Verify FileProof
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble Scaffold-ETH 2 project
+        run: |
+          git clone --depth 1 --branch main https://github.com/scaffold-eth/scaffold-eth-2.git scaffold
+          unzip -q FileProof-source.zip -d overlay
+          cp -a overlay/packages/. scaffold/packages/
+          rm -f scaffold/packages/hardhat/{contracts/YourContract.sol,deploy/00_deploy_your_contract.ts,test/YourContract.ts}
+      - name: Install dependencies
+        working-directory: scaffold
+        run: corepack yarn install --immutable
+      - name: Run Solidity tests
+        working-directory: scaffold
+        run: corepack yarn test
+      - name: Deploy locally and check frontend types
+        working-directory: scaffold
+        run: |
+          corepack yarn chain > /tmp/fileproof-chain.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl -fsS -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}' http://127.0.0.1:8545; then break; fi
+            sleep 2
+          done
+          corepack yarn deploy
+          corepack yarn workspace @se-2/nextjs check-types
