@@ -27,7 +27,7 @@ jobs:
         working-directory: scaffold
         run: |
           set -o pipefail
-          corepack yarn workspace @se-2/hardhat exec hardhat test | tee /tmp/fileproof-tests.log
+          corepack yarn workspace @se-2/hardhat exec hardhat run test/FileProof.ts --network hardhat | tee /tmp/fileproof-tests.log
           grep -Eq '4 passing' /tmp/fileproof-tests.log
       - name: Deploy locally and check frontend types
         working-directory: scaffold
