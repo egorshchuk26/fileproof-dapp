@@ -13,6 +13,8 @@ jobs:
           node-version: '22'
       - name: Assemble Scaffold-ETH 2 project
         run: |
+          git config --global user.name 'FileProof CI'
+          git config --global user.email 'fileproof-ci@users.noreply.github.com'
           CI=true npx --yes create-eth@latest -s hardhat scaffold --skip-install
           unzip -q FileProof-source.zip -d overlay
           cp -a overlay/packages/. scaffold/packages/
