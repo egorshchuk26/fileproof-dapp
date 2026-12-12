@@ -21,7 +21,7 @@ jobs:
           rm -f scaffold/packages/hardhat/{contracts/YourContract.sol,deploy/00_deploy_your_contract.ts,test/YourContract.ts}
       - name: Install dependencies
         working-directory: scaffold
-        run: corepack yarn install --immutable
+        run: YARN_ENABLE_IMMUTABLE_INSTALLS=false corepack yarn install
       - name: Run Solidity tests
         working-directory: scaffold
         run: corepack yarn workspace @se-2/hardhat exec hardhat test
